@@ -35,6 +35,8 @@ Short, action-oriented, no agent-label prefix. Good: `fix-uc-childcare-variable-
 
 Every PolicyEngine Python repo uses [towncrier](https://towncrier.readthedocs.io/) fragments under `changelog.d/`. On merge to the default branch, a Versioning workflow runs `towncrier build` to compile the fragments into `CHANGELOG.md` and bump the version automatically.
 
+The shared pull-request check requires the PR's diff against its base to add a new `changelog.d/<name>.<type>.md` fragment with one of the types below.
+
 To add an entry:
 
 ```bash
@@ -87,7 +89,7 @@ All PRs must be reviewed by someone other than the author. If no other reviewer 
 Things that reliably break CI or cause silent data loss — don't do any of these:
 
 - **Don't** edit `CHANGELOG.md` directly. It is overwritten by the `towncrier build` that runs on merge.
-- **Don't** create `changelog_entry.yaml`. The YAML-changelog format is deprecated across every PolicyEngine repo; the PR CI's `Check changelog fragment` step rejects it.
+- **Don't** create `changelog_entry.yaml`. The YAML changelog format is deprecated across every PolicyEngine repo.
 - **Don't** run `make changelog` manually during PR creation. The workflow does this on merge.
 - **Don't** push to the default branch. Always open a PR.
 - **Don't** open PRs from forks if the repo has workflow secrets. Fork PRs can't access `secrets.*` and their CI will fail on data-download or GitHub-API steps. Create the branch on the upstream repo instead.
