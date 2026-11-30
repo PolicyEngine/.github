@@ -9,12 +9,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - name: Check for changelog fragment
+        shell: bash
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          FRAGMENTS=$(find changelog.d -type f ! -name '.gitkeep' | wc -l)
-          if [ "$FRAGMENTS" -eq 0 ]; then
-            echo "::error::No changelog fragment found in changelog.d/"
-            echo "Add one with: echo 'Description.' > changelog.d/\$(git branch --show-current).<type>.md"
+          if [ -z "$BASE_REF" ]; then
+            echo "::error::The changelog check requires a pull_request event with a base ref."
+            exit 1
+          fi
+          if ! git diff --name-only --diff-filter=A -z "origin/$BASE_REF...HEAD" -- changelog.d/ |
+            grep -zE '^changelog\.d/[^/]+\.(added|changed|fixed|removed|breaking)\.md$' > /dev/null; then
+            echo "::error::The pull request must add a changelog.d/<name>.<type>.md fragment."
             echo "Types: added, changed, fixed, removed, breaking"
             exit 1
           fi
