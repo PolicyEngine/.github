@@ -6,13 +6,26 @@ If you're reading this as an AI coding agent, start here. Commands are copy-past
 
 ## Contribution flow
 
-1. **Find or file an issue** describing the bug or feature.
+1. **Find or file an issue** describing the bug or feature, and check that nobody has claimed it (see [Working alongside other people and agents](#working-alongside-other-people-and-agents)).
 2. **Branch from the default branch on the upstream repo** (not a fork, not local). Most repos use `main`; a few still use `master` — check `gh repo view PolicyEngine/<repo> --json defaultBranchRef --jq .defaultBranchRef.name`.
-3. **Write code + tests.** Bug fixes need a test that fails without the fix. New public APIs need tests that cover them.
-4. **Add a changelog fragment** (see below).
-5. **Run the repo's format target** (`make format` in almost every repo). CI rejects unformatted code.
-6. **Open a PR** with `Fixes #<issue>` and a layperson-readable explanation of *why*.
-7. **Wait for all CI jobs to pass** before merging. Never merge red CI.
+3. **Open a draft PR with your first commit**, starting with `Fixes #<issue>`, and assign yourself. That claims the issue.
+4. **Write code + tests.** Bug fixes need a test that fails without the fix. New public APIs need tests that cover them.
+5. **Add a changelog fragment** (see below).
+6. **Run the repo's format target** (`make format` in almost every repo). CI rejects unformatted code.
+7. **Complete the PR description** with a layperson-readable explanation of *why*, then mark the PR ready.
+8. **Wait for all CI jobs to pass** before merging. Never merge red CI.
+
+## Working alongside other people and agents
+
+Many people and their coding agents work in these repos at the same time. These rules are the same for both.
+
+1. **Claim an issue by starting it.** Open a draft PR with your first commit, put `Fixes #<issue>` on its first line, and assign yourself to the issue. If you can't assign yourself, comment on the issue. Claim only what you're starting now, not a list for later.
+2. **Look before you start.** An issue with an open linked PR or an assignee is taken. Search for the topic too, because the same bug may be filed twice: `gh pr list -R PolicyEngine/<repo> --state open --search "<topic>"`.
+3. **Finish before you start more.** Before you take a new issue, get your open PRs merged, handed over or closed. The longer a PR stays open, the harder it is to merge.
+4. **Release what you stop.** Close the draft, unassign yourself, and say on the issue what you learned. If a draft hasn't moved for two weeks, anyone may ask about it and take over the issue if nobody answers.
+5. **Keep each PR to one change.** Two small PRs are easier to review and merge than one big one. If your work needs a file that another open PR is changing, agree on the order there first.
+6. **Say so before you change what others build on**, such as a renamed variable, a shared parameter or a release. Open the PR early and tell the people who use it.
+7. **Mark the PR ready when it is.** In some repos a draft gets only quick checks, and marking it ready starts the full tests.
 
 ## Python environment
 
@@ -80,7 +93,7 @@ Use `queued` only when the signed encoder is blocked; record the blocker in the 
 
 ## Peer review
 
-All PRs must be reviewed by someone other than the author. If no other reviewer is available, wait at least 24 hours from your last commit before self-review. Reviewers should look for tests, changelog fragment presence, CI green status, and an `axiom:` line on any PR that changes policy.
+All PRs must be reviewed by a person or an agent that didn't write the change. An agent's review has to be a fresh one, at the current head commit. Ask a specific person only when you have a question they need to answer, and put that question in the request. Reviewers should look for tests, changelog fragment presence, CI green status, and an `axiom:` line on any PR that changes policy.
 
 ## Anti-patterns
 
