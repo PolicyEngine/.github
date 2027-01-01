@@ -8,7 +8,7 @@ The PolicyEngine web app lets users design custom tax-benefit reforms and see ho
 
 ## Highlights
 
-- **Government use**: Our co-founder and CTO Nikhil Woodruff spent six months as an [Innovation Fellow at 10 Downing Street](https://fellows.ai.gov.uk/articles/nikhil-woodruff-micro-simulation), adapting PolicyEngine for UK government policy analysis
+- **Government use**: The data science team at No 10 Downing Street [built its microsimulation package on PolicyEngine](https://www.policyengine.org/uk/research/policyengine-10-downing-street)
 - **NBER partnership**: We're building an [open-source TAXSIM emulator](https://policyengine.org/us/research/policyengine-nber-mou-taxsim) in collaboration with the National Bureau of Economic Research
 - **Atlanta Fed partnership**: We're integrating the [Policy Rules Database](https://policyengine.org/us/research/policyengine-atlanta-fed-mou-prd) for multi-model validation across tax and benefit programs
 - **State coverage**: We model income taxes for all 50 US states plus DC, along with major federal and state benefit programs
@@ -18,6 +18,9 @@ The PolicyEngine web app lets users design custom tax-benefit reforms and see ho
 
 We welcome contributions to our repositories, especially our core ones:
 
+**Start here**
+- [`policyengine.py`](https://github.com/PolicyEngine/policyengine.py) — Python package that runs the US and UK models on your own computer, for one household or a whole population
+
 **Country models**
 - [`policyengine-us`](https://github.com/PolicyEngine/policyengine-us) — US tax-benefit microsimulation model (Python)
 - [`policyengine-uk`](https://github.com/PolicyEngine/policyengine-uk) — UK tax-benefit microsimulation model (Python)
@@ -25,17 +28,16 @@ We welcome contributions to our repositories, especially our core ones:
 
 **Infrastructure**
 - [`policyengine-core`](https://github.com/PolicyEngine/policyengine-core) — Microsimulation framework (Python)
-- [`policyengine-app`](https://github.com/PolicyEngine/policyengine-app) — Web application (React)
+- [`policyengine-app-v2`](https://github.com/PolicyEngine/policyengine-app-v2) — Web application (React)
 - [`policyengine-api`](https://github.com/PolicyEngine/policyengine-api) — REST API (Python)
 
 **Data and validation**
-- `microcosm` — Builds PolicyEngine's default US and UK microdata from survey records, with imputed variables and weights calibrated to official statistics
+- [`microcosm`](https://github.com/PolicyEngine/microcosm) — Builds PolicyEngine's default US and UK microdata from survey records, with imputed variables and weights calibrated to official statistics
 - [`policyengine-uk-data`](https://github.com/PolicyEngine/policyengine-uk-data) — Enhanced UK microdata with local area estimates
 - [`policyengine-taxsim`](https://github.com/PolicyEngine/policyengine-taxsim) — NBER TAXSIM emulator
 
 **Utilities**
 - [`microdf`](https://github.com/PolicyEngine/microdf) — Weighted pandas DataFrames for survey microdata analysis
-- [`policyengine.py`](https://github.com/PolicyEngine/policyengine.py) — Python client for the PolicyEngine API
 
 ## Supported by
 
